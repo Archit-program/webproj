@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="padding: 25px;">
+        <div class="metrics-row">
+            <div class="metric-card interactive" onclick="window.parent.openModal('capacity')">
+                <i class="fa-solid fa-battery-three-quarters metric-icon"></i>
+                <div class="metric-data">
+                    <h4>Total Capacity</h4>
+                    <h2>12,500 <span>MW</span></h2>
+                    <p>Nominal Rating</p>
+                </div>
+            </div>
+            <div class="metric-card interactive" onclick="window.parent.openModal('load')">
+                <i class="fa-solid fa-bolt metric-icon" style="color: var(--warning);"></i>
+                <div class="metric-data">
+                    <h4>Current Load</h4>
+                    <h2><span id="live-load">8,204</span> <span>MW</span></h2>
+                    <p style="color: var(--warning);">65% Utilized</p>
+                </div>
+            </div>
+            <div class="metric-card interactive" onclick="window.parent.openModal('economics')">
+                <i class="fa-solid fa-file-invoice-dollar metric-icon" style="color: var(--success);"></i>
+                <div class="metric-data">
+                    <h4>Marginal Cost</h4>
+                    <h2>$42.50 <span>/MWh</span></h2>
+                    <p>Wholesale Market Rate</p>
+                </div>
+            </div>
+            <div class="metric-card interactive" onclick="window.parent.openModal('frequency')">
+                <i class="fa-solid fa-wave-square metric-icon" style="color: var(--accent);"></i>
+                <div class="metric-data">
+                    <h4>Grid Frequency</h4>
+                    <h2><span id="live-freq">50.02</span> <span>Hz</span></h2>
+                    <p style="color: var(--success);">Phase Locked</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="dash-grid">
+            <div class="panel">
+                <div class="panel-title">Generation Mix</div>
+                <ul class="progress-list">
+                    <li class="progress-item"><div class="progress-label"><span>Coal</span> <span id="mix-coal">91%</span></div><div class="progress-bar-bg"><div class="progress-fill" id="bar-coal" style="width: 91%; background: #334155;"></div></div></li>
+                    <li class="progress-item"><div class="progress-label"><span>Gas</span> <span id="mix-gas">88%</span></div><div class="progress-bar-bg"><div class="progress-fill" id="bar-gas" style="width: 88%; background: var(--warning);"></div></div></li>
+                    <li class="progress-item"><div class="progress-label"><span>Nuclear</span> <span>72%</span></div><div class="progress-bar-bg"><div class="progress-fill" style="width: 72%; background: var(--accent);"></div></div></li>
+                    <li class="progress-item"><div class="progress-label"><span>Solar PV</span> <span id="mix-solar">54%</span></div><div class="progress-bar-bg"><div class="progress-fill" id="bar-solar" style="width: 54%; background: #8b5cf6;"></div></div></li>
+                </ul>
+            </div>
+
+            <div class="panel map-panel">
+                <svg style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1;">
+                    <line x1="50%" y1="50%" x2="50%" y2="18%" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+                    <line x1="50%" y1="50%" x2="50%" y2="82%" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+                    <line x1="50%" y1="50%" x2="80%" y2="50%" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+                    <line x1="50%" y1="50%" x2="20%" y2="50%" stroke="#94a3b8" stroke-width="2" stroke-dasharray="6,4"/>
+                </svg>
+                <div class="sub-card" style="top: 50%; left: 50%; box-shadow: 0 0 15px rgba(79,70,229,0.3); border-color: var(--accent);">
+                    <div class="sub-card-title">Central Hub</div>
+                    <div class="sub-card-val"><span id="ind-hub" class="sub-indicator" style="background: var(--accent);"></span><span id="sub-hub-val">8204 MW</span></div>
+                </div>
+                <div class="sub-card" style="top: 18%; left: 50%;"><div class="sub-card-title">North</div><div class="sub-card-val"><span id="ind-n" class="sub-indicator"></span><span id="sub-n-val">2625 MW</span></div></div>
+                <div class="sub-card" style="top: 82%; left: 50%;"><div class="sub-card-title">South</div><div class="sub-card-val"><span id="ind-s" class="sub-indicator"></span><span id="sub-s-val">2297 MW</span></div></div>
+                <div class="sub-card" style="top: 50%; left: 80%;"><div class="sub-card-title">East</div><div class="sub-card-val"><span id="ind-e" class="sub-indicator"></span><span id="sub-e-val">2051 MW</span></div></div>
+                <div class="sub-card" style="top: 50%; left: 20%;"><div class="sub-card-title">West</div><div class="sub-card-val"><span id="ind-w" class="sub-indicator"></span><span id="sub-w-val">1230 MW</span></div></div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-title">Active Dispatch Orders</div>
+                <table class="data-table">
+                    <tr>
+                        <th>Generator Unit</th>
+                        <th>Target</th>
+                        <th>Status</th>
+                    </tr>
+                    <tr>
+                        <td>Coal-Gen Alpha</td>
+                        <td>4,500 MW</td>
+                        <td><span class="badge success">Steady</span></td>
+                    </tr>
+                    <tr>
+                        <td>Gas-Peaker 03</td>
+                        <td>350 MW</td>
+                        <td><span class="badge warning">Ramping Up</span></td>
+                    </tr>
+                    <tr>
+                        <td>Hydro-Valley</td>
+                        <td>800 MW</td>
+                        <td><span class="badge success">Steady</span></td>
+                    </tr>
+                    <tr>
+                        <td>Solar Array N</td>
+                        <td>120 MW</td>
+                        <td><span class="badge danger">Declining</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+        
+        <div class="charts-row">
+            <div class="panel"><div class="panel-title">Supply vs Demand</div><div class="canvas-wrap"><canvas id="mixedChart"></canvas></div></div>
+            <div class="panel"><div class="panel-title">Operational Limits</div><div class="canvas-wrap"><canvas id="polarChart"></canvas></div></div>
+            <div class="panel"><div class="panel-title">Frequency History</div><div class="canvas-wrap"><canvas id="lineChart"></canvas></div></div>
+        </div>
+    </div>
+    <script src="dashboard.js"></script>
+</body>
+</html>

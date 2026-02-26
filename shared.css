@@ -1,0 +1,119 @@
+:root {
+    --bg-body: #f1f5f9;
+    --bg-card: #ffffff;
+    --nav-bg: #0f172a;
+    --nav-text: #f8fafc;
+    --text-main: #334155;
+    --text-muted: #64748b;
+    --border-color: #e2e8f0;
+    --accent: #4f46e5;
+    --accent-light: #e0e7ff;
+    --danger: #ef4444;
+    --warning: #f59e0b;
+    --success: #10b981;
+}
+
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+    font-family: cursive, Georgia, 'Times New Roman', Times, serif; 
+}
+
+body { 
+    background-color: var(--bg-body); 
+    color: var(--text-main); 
+}
+
+::-webkit-scrollbar { 
+    width: 6px; 
+}
+
+::-webkit-scrollbar-thumb { 
+    background: #cbd5e0; 
+    border-radius: 3px; 
+}
+
+.grid-header { 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 20px; 
+}
+
+.grid-header h2 { 
+    font-size: 1.6rem; 
+    color: var(--text-main); 
+    display: flex; 
+    align-items: center; 
+    gap: 10px;
+}
+
+.panel { 
+    background: var(--bg-card); 
+    border-radius: 12px; 
+    border: 1px solid var(--border-color); 
+    padding: 20px; 
+    display: flex; 
+    flex-direction: column; 
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05); 
+}
+
+.panel-title { 
+    font-size: 0.9rem; 
+    font-weight: 700; 
+    color: var(--text-main); 
+    text-transform: uppercase; 
+    margin-bottom: 15px; 
+    border-bottom: 2px solid var(--bg-body); 
+    padding-bottom: 10px;
+}
+
+.canvas-wrap { 
+    height: 260px; 
+    width: 100%; 
+    position: relative; 
+}
+
+.data-table { 
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: left; 
+    font-size: 0.85rem; 
+}
+
+.data-table th { 
+    padding: 10px 5px; 
+    color: var(--text-muted); 
+    text-transform: uppercase; 
+    font-size: 0.75rem; 
+    border-bottom: 2px solid var(--border-color); 
+}
+
+.data-table td { 
+    padding: 12px 5px; 
+    border-bottom: 1px solid #f1f5f9; 
+    font-weight: 500;
+}
+
+.badge { 
+    padding: 4px 8px; 
+    border-radius: 4px; 
+    font-size: 0.75rem; 
+    font-weight: 700; 
+}
+
+.badge.success { 
+    background: #d1fae5; 
+    color: #047857; 
+}
+
+.badge.warning { 
+    background: #fef3c7; 
+    color: #b45309; 
+}
+
+.badge.danger { 
+    background: #fee2e2; 
+    color: #b91c1c; 
+}

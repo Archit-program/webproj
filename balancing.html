@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="balancing.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="padding: 25px;">
+        <div class="grid-header">
+            <h2><i class="fa-solid fa-scale-balanced" style="color: var(--accent);"></i> Regional Load Balancing</h2>
+            <button class="action-btn"><i class="fa-solid fa-triangle-exclamation"></i> Manual Load Shedding</button>
+        </div>
+        
+        <div class="metrics-row">
+            <div class="metric-card static">
+                <div class="metric-data">
+                    <h4>Tie Line Flow</h4>
+                    <h2>+1.24 <span>GW</span></h2>
+                    <p>Importing</p>
+                </div>
+            </div>
+            <div class="metric-card static" style="border-top: 4px solid var(--warning);">
+                <div class="metric-data">
+                    <h4>Substation Thermal Max</h4>
+                    <h2><span id="live-temp">84</span><span>°C</span></h2>
+                    <p style="color: var(--warning);">T-09 at 85% Load</p>
+                </div>
+            </div>
+            <div class="metric-card static" style="border-top: 4px solid var(--success);">
+                <div class="metric-data">
+                    <h4>UFLS Relays</h4>
+                    <h2>0 <span>Armed</span></h2>
+                    <p style="color: var(--success);">System Secure</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="split-grid">
+            <div class="panel"><div class="panel-title">Thermal Stress (Radar)</div><div class="canvas-wrap" style="height: 320px;"><canvas id="radarChart"></canvas></div></div>
+            <div class="panel">
+                <div class="panel-title">Routing Telemetry</div>
+                <table class="data-table">
+                    <tr>
+                        <th>Line ID</th>
+                        <th>Origin -> Dest</th>
+                        <th>Current Flow</th>
+                        <th>Thermal Limit</th>
+                    </tr>
+                    <tr>
+                        <td>L-401</td>
+                        <td>Hub -> Sub A</td>
+                        <td>450 MW</td>
+                        <td><span class="badge success">Optimal (45%)</span></td>
+                    </tr>
+                    <tr>
+                        <td>L-402</td>
+                        <td>Hub -> Sub B</td>
+                        <td>890 MW</td>
+                        <td><span class="badge warning">High (89%)</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="balancing.js"></script>
+</body>
+</html>

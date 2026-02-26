@@ -1,0 +1,42 @@
+.metrics-row { 
+    display: flex; 
+    gap: 20px; 
+    margin-bottom: 20px; 
+    flex-wrap: wrap; 
+}
+
+.metric-card { 
+    background: var(--bg-card); 
+    flex: 1; 
+    border-radius: 12px; 
+    padding: 20px; 
+    border: 1px solid var(--border-color); 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+}
+
+.metric-icon { 
+    font-size: 2.2rem; 
+    color: var(--accent); 
+    opacity: 0.9; 
+}
+
+.metric-data h4 { 
+    font-size: 0.8rem; 
+    color: var(--text-muted); 
+    text-transform: uppercase; 
+    margin-bottom: 5px; 
+    font-weight: 700; 
+}
+
+.metric-data h2 { 
+    font-size: 1.8rem; 
+    color: var(--text-main); 
+    font-weight: 800; 
+}
+
+.metric-data h2 span { 
+    font-size: 1rem; 
+    color: var(--text-muted); 
+}

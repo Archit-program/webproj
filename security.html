@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="shared.css">
+    <link rel="stylesheet" href="security.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div style="padding: 25px;">
+        <div class="grid-header"><h2><i class="fa-solid fa-server" style="color: var(--danger);"></i> Hardware & Fault Monitoring</h2></div>
+        
+        <div class="split-grid">
+            <div class="panel">
+                <div class="panel-title">
+                    Boundary Violations
+                </div>
+                <div class="canvas-wrap" style="height: 350px;">
+                    <canvas id="scatterChart"></canvas>
+                </div>
+            </div>
+            
+            <div class="panel">
+                <div class="panel-title">Relay Status</div>
+                <table class="data-table">
+                    <tr>
+                        <th>Equipment ID</th>
+                        <th>Type</th>
+                        <th>Zone</th>
+                        <th>State</th>
+                    </tr>
+                    <tr>
+                        <td>BRK-901</td>
+                        <td>Circuit Breaker</td>
+                        <td>North</td>
+                        <td><span class="badge success">CLOSED</span></td>
+                    </tr>
+                    <tr>
+                        <td>BRK-902</td>
+                        <td>Circuit Breaker</td>
+                        <td>South</td>
+                        <td><span class="badge danger">OPEN</span></td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </div>
+    <script src="security.js"></script>
+</body>
+</html>
